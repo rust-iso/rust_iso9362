@@ -1,0 +1,48 @@
+[package]
+name = "rust_iso9362"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description="ISO 9362 (Business Identifier Code, also known as the SWIFT/BIC code) defines a standard format for identifying business parties – in particular banks and financial institutions – in financial transactions. This crate parses, validates and decomposes BIC codes into their component parts."
+repository="https://github.com/rust-iso/rust_iso9362"
+license="Apache-2.0"
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+documentation = "https://docs.rs/rust_iso9362/"
+keywords=["ISO9362", "BIC", "SWIFT", "finance"]
+categories=["parser-implementations", "finance"]
+
+# Stand-alone workspace root so this crate builds independently of the
+# sibling crates under ../ (which form their own workspace).
+[workspace]
+
+[features]
+cli = ["dep:prettytable-rs"]
+serde = ["dep:serde"]
+# Resolve the embedded ISO 3166-1 country code via rust_iso3166.
+iso3166 = ["dep:rust_iso3166"]
+
+[[bin]]
+name = "iso9362"
+path = "src/bin/main.rs"
+required-features = ["cli"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+prettytable-rs = { version = "^0.10", optional = true }
+serde = { version = "^1.0.228", optional = true }
+rust_iso3166 = { version = "^0.2.0", optional = true }
+
+[dev-dependencies]
+serde_json = { version = "^1.0.150" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "^0.2.100"
+js-sys = "^0.3.77"
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "^0.3.50"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(direct_wasm)'] }
