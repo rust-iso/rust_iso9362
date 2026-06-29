@@ -90,6 +90,7 @@ impl std::error::Error for ParseError {}
 ///
 /// The canonical (upper-cased) code is stored internally; the individual
 /// component parts are exposed through accessor methods.
+#[cfg_attr(all(direct_wasm, target_arch = "wasm32"), wasm_bindgen)]
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct BIC {
     code: String,
